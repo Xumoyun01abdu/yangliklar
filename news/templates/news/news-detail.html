@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="container" style="max-width: 800px;">
+    <h1>Mavjud yangilik nomi</h1>
+
+    <div class="detail-meta">
+      <span>Ko‘rishlar: {{ news.views }}</span>
+      <span>Qo‘shilgan vaqti: {{ news.created|date:"d/m/Y" }}</span>
+      <span>Kategoriya: {{ news.category.name }}</span>
+    </div>
+    {% if news.image %}
+    <img src="{{ news.image.url }}" alt="Yangilik rasmi" style="width:100%; max-height:400px; object-fit:cover; margin: 15px 0;" />
+    {% endif %}
+    <p>
+      {{ news.description|linebreaks }}
+    </p>
+    {% if news.video %}
+    <video controls style="width: 100%; max-height: 400px; margin-top: 20px;">
+      <source src="{{ news.video.url }}" type="video/mp4" />
+      Sizning brauzeringiz video formatini qo‘llab-quvvatlamaydi.
+    </video>
+    {% endif %}
+  </div>
+{% endblock content %}
+
